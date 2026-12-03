@@ -38,10 +38,32 @@ def find_gpa(desc):
         return(float(GPA))
     return None
 
+
 jobs["GPA"] = jobs["description"].apply(find_gpa)
-jobs["has_GPA"] = jobs["GPA"] is not None
+jobs["has_GPA"] = jobs["GPA"].notna() # True if job contains a GPA minimum
 
-GPA_test = jobs["GPA"].dropna()
-print(len(GPA_test))
 
-print(sum(jobs["has_GPA"]))
+def find_work_local(desc):
+    '''
+    Takes the description column and use string operations to find
+    whether the job requires in-person, hybrid, remote, or flexible work scheduling.
+
+    Input: A large string
+    Output: String value
+    '''
+
+    work_locals = {
+                    "flexible" : r"\bflexible\b",
+                    "in-person" : r"\bin[\s-]person\b",
+                    "hybrid" : r"\bhybrid\b",
+                    "remote" : r"\bremote\b"
+                    }
+
+    return [label for label, pat in work_locals.items() if re.search(pat, desc, re.IGNORECASE)]
+
+
+# Note: the jobs without a clear location restriction is left as Null values
+jobs["location_restriction"] = jobs["description"].apply(find_work_local)
+
+def find_skills(desc):
+    return None
