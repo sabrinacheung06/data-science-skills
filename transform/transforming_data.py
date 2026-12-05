@@ -1,4 +1,4 @@
-# Hello this is Iris
+# Developer: Iris Yuan
 
 '''
 Plan:
