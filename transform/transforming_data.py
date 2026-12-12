@@ -67,7 +67,7 @@ def find_work_local(desc):
 
     work_locals = {
                     "flexible" : r"\bflexible\b",
-                    "in-person" : r"\bin[\s-]person\b|\bon[\s-]site\b",
+                    "in-person" : r"\bin[\s-]person\b|\bon[\s-]site\b|\bonsite\b",
                     "hybrid" : r"\bhybrid\b",
                     "remote" : r"\bremote\b"
                     }
