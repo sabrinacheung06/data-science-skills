@@ -27,7 +27,7 @@ COMMON_JOB_DESC_WORDS = {
 }
 STOP_WORDS = STOP_WORDS.union(COMMON_JOB_DESC_WORDS)
 
-jobs = pd.read_csv("../data/all_job_postings.csv")
+jobs = pd.read_csv("../data/all_job_postings_test.csv")
 
 # Find the GPA Requirements
 def find_gpa(desc):
